@@ -48,7 +48,7 @@ jobs:
       run: npm run typecheck
     - name: Lint
       # La dette actuelle est figée dans eslint-suppressions.json (erreurs) et
-      # plafonnée à 219 avertissements : une nouvelle violation échoue, une
+      # plafonnée à 218 avertissements : une nouvelle violation échoue, une
       # ancienne ne bloque pas. Régénérer la baseline avec
       # `npx eslint . --suppress-all` quand la dette baisse, et baisser le
       # plafond en même temps.
@@ -80,6 +80,8 @@ jobs:
       working-directory: API/Mainapi
       run: npm ci
     - name: Tests
+      # postgresPortabilityAdmin refuse de démarrer sans DATABASE_MIGRATION_URL
+      # (garde contre une base réelle) : il tourne dans `postgres-migration`.
       # Les suites E2E de bascule exigent PostgreSQL, MySQL ou Redis. Sans URLs,
       # elles se marquent « skipped » et `node --test` sort en 0 : les lancer ici
       # afficherait une couverture qui n'a rien vérifié. Elles tournent dans le
@@ -91,7 +93,8 @@ jobs:
           ! -name 'postgresCoreMedia.e2e.test.js' \
           ! -name 'postgresAuthProfiles.e2e.test.js' \
           ! -name 'postgresSyncMedia.e2e.test.js' \
-          ! -name 'mysqlPostgresMigration.e2e.test.js')
+          ! -name 'mysqlPostgresMigration.e2e.test.js' \
+          ! -name 'postgresPortabilityAdmin.e2e.test.js')
 
   postgres-migration:
     # Les suites E2E de bascule s'ignorent elles-mêmes sans URLs de base : sans
@@ -149,8 +152,10 @@ jobs:
       working-directory: API/Mainapi
       run: npm ci
     - name: Tests PostgreSQL, MySQL et Redis
-      # Un seul job couvre les quatre suites : core/media, auth/profils,
-      # sync/media et la bascule MySQL → PostgreSQL. Le second job PostgreSQL
+      # Un seul job couvre les cinq suites : core/media, auth/profils,
+      # sync/media, la bascule MySQL → PostgreSQL et le seed des comptes admin
+      # (postgresPortabilityAdmin, qui exige une base jetable : celle du
+      # conteneur de service ci-dessus, jamais une URL de production). Le second job PostgreSQL
       # dupliquait deux de ces fichiers pour rien.
       working-directory: API/Mainapi
       env:
@@ -170,6 +175,7 @@ jobs:
           tests/postgresAuthProfiles.e2e.test.js \
           tests/postgresSyncMedia.e2e.test.js \
           tests/mysqlPostgresMigration.e2e.test.js \
+          tests/postgresPortabilityAdmin.e2e.test.js \
           | tee "$RUNNER_TEMP/pg-e2e.tap"
         # Un test ignoré passerait pour un succès : sans cette garde, un
         # changement de nom de variable rendrait le job vert sans rien vérifier.
@@ -219,7 +225,10 @@ jobs:
       # release.
       run: |
         npm audit --omit=dev --audit-level=high
-        npm --prefix API/Mainapi audit --omit=dev --audit-level=high
+        # Même seuil, avec les exceptions justifiées une à une (GHSA, raison,
+        # échéance) dans API/Mainapi/audit-allowlist.json : un nouvel avis ou
+        # une exception expirée refait échouer l'étape.
+        node scripts/audit-check.mjs API/Mainapi
     - name: Secrets (gitleaks)
       # --redact : un secret trouvé n'apparaît jamais en clair dans les logs de
       # CI. Les allowlists (fixtures de test, corpus de documentation, constantes

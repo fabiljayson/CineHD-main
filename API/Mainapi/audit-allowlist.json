@@ -1,0 +1,23 @@
+{
+  "_comment": "Exceptions à l'audit de production (scripts/audit-check.mjs). Une entrée par avis GHSA, avec raison et échéance. Retirer l'entrée dès que cheerio accepte les versions corrigées.",
+  "advisories": [
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "reason": "Transitif via cheerio@1.2.0 (dernière version), qui exige parse5 ^7.3.0. Le correctif n'existe qu'en parse5 8.1.1, majeure ESM-only hors de la plage de cheerio : forcer un override casserait les scrapers. DoS sur HTML amont uniquement.",
+      "expires": "2027-03-31"
+    },
+    {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "reason": "Transitif via cheerio@1.2.0 (domutils ^3.2.2). Correctif seulement en domutils 4.1+, majeure ESM-only hors plage de cheerio. Consommation CPU sur HTML amont, pas d'entrée utilisateur directe.",
+      "expires": "2027-03-31"
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "reason": "Transitif via cheerio@1.2.0 (domutils ^3.2.2). Concerne getFeed(), non utilisé par l'API. Correctif seulement en domutils 4.1+, majeure ESM-only hors plage de cheerio.",
+      "expires": "2027-03-31"
+    }
+  ]
+}

@@ -126,6 +126,6 @@
   },
   "overrides": {
     "framer-motion": "11.11.10",
-    "es-toolkit": "1.39.3"
+    "es-toolkit": "1.54.0"
   }
 }

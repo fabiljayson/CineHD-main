@@ -16,7 +16,6 @@ const VIP_CHECK_INTERVAL = 10 * 60 * 1000;
 // Cache local pour éviter de spammer le serveur
 let lastCheckTime = 0;
 let lastCheckResult: boolean | null = null;
-let checkInProgress: Promise<boolean> | null = null;
 
 /**
  * Récupère la clé d'accès stockée dans localStorage

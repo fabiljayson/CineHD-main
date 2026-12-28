@@ -76,6 +76,9 @@ function playerFixture() {
     bufferingTimeoutRef: { current: null }, sourceTimeoutRef: { current: null },
     setTimeout: noop, clearTimeout: noop, setIsLoading: noop, setIsBuffering: noop,
     requestHlsFallback, src, normalizeUqloadEmbedUrl: url => url,
+    // Props lues par l'effet pour l'URL Vidsrc.wtf 1 par défaut ; `src` est
+    // fourni ici, elles restent donc sans effet.
+    movieId: undefined, tvShowId: undefined, seasonNumber: undefined, episodeNumber: undefined,
     kisskhSources: [], isMP4Source: () => false, contentTypeMp4Urls: new Set(),
     createHlsConfig: () => ({}), purstreamSources: [], console: silentConsole, window,
     failed429Segments: new Set(), isVideoLevelFailure, isDnsLikeError,

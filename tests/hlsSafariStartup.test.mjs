@@ -77,6 +77,9 @@ function playerFixture({ hlsSupported = true, autoPlay = false } = {}) {
     setIsLoading: noop, setIsBuffering: noop, setBuffered: noop,
     requestHlsFallback: () => { fallbacks++; },
     src: 'https://media.test/master.m3u8', normalizeUqloadEmbedUrl: url => url,
+    // Props lues par l'effet pour l'URL Vidsrc.wtf 1 par défaut ; `src` est
+    // fourni ici, elles restent donc sans effet.
+    movieId: undefined, tvShowId: undefined, seasonNumber: undefined, episodeNumber: undefined,
     kisskhSources: [], isMP4Source: () => false, contentTypeMp4Urls: new Set(),
     createHlsConfig: () => ({}), purstreamSources: [], console: silentConsole, window: {},
     qualitiesRef: { current: [] }, qualityPreferenceRef: { current: 'auto' },

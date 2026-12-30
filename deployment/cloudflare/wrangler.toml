@@ -17,7 +17,7 @@ compatibility_flags = ["nodejs_compat"]
 #
 # Hôte servant les préfixes de chemin ; les autres hôtes sont dédiés à un service.
 [vars]
-FALLBACK_HOST = "cinehd-router.jasonfranckkenmognw.workers.dev"
+FALLBACK_HOST = "cinehd-router.cinemahd.workers.dev"
 MAIN_API_HOST = "api.cinehd.example.test"
 WATCHPARTY_HOST = "watch.cinehd.example.test"
 PROXY_HOST = "proxy.cinehd.example.test"

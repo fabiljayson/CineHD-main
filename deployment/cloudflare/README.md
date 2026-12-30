@@ -3,7 +3,7 @@
 > **Mode actuel : offre gratuite.** Containers, DO, R2 et KV sont retirés de
 > `wrangler.toml`. Les services tournent sur Render (`render.yaml`) et le Worker
 > les atteint en `origin:https://…`. URL de staging :
-> `https://cinehd-router.jasonfranckkenmognw.workers.dev/api` (variable de dépôt
+> `https://cinehd-router.cinemahd.workers.dev/api` (variable de dépôt
 > `STAGING_MAIN_API_URL`).
 
 Le Worker est le seul point d'entrée Cloudflare. Il ne sert aucune route métier :

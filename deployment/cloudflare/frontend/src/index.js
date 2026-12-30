@@ -1,7 +1,7 @@
 // Frontend CineHD — Worker devant les Static Assets.
 // /api/* est relayé vers l API Render sur la même origine, pour que le cookie
 // de session soit first-party (les navigateurs mobiles bloquent les cookies tiers).
-// Build front : VITE_MAIN_API=https://cinehd-mainapp.jasonfranckkenmognw.workers.dev (voir .env.cloudflare).
+// Build front : VITE_MAIN_API=https://cinehd.cinemahd.workers.dev (voir .env.cloudflare).
 const UPSTREAM = 'https://cinehd-mainapi.onrender.com';
 export default {
   async fetch(request, env) {
